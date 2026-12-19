@@ -1,17 +1,17 @@
 package registry
 
-type Key struct {
-	Year int
-	Day  int
+type key struct {
+	year int
+	day  int
 }
 
 type registry struct {
-	solvers map[Key]Solver
+	solvers map[key]Solver
 }
 
 func NewRegistry() Registry {
 	return &registry{
-		solvers: make(map[Key]Solver),
+		solvers: make(map[key]Solver),
 	}
 }
 
@@ -20,10 +20,11 @@ func (r *registry) Register(year int, day int, solver Solver) error {
 		return &RegistrationError{Year: year, Day: day, Err: ErrNilSolver}
 	}
 	if r.solvers == nil {
-		r.solvers = make(map[Key]Solver)
+		r.solvers = make(map[key]Solver)
 	}
 
-	key := Key{year, day}
+	key := key{year, day}
+
 	if _, exists := r.solvers[key]; exists {
 		return &RegistrationError{Year: year, Day: day, Err: ErrSolverAlreadyRegistered}
 	}
@@ -33,11 +34,6 @@ func (r *registry) Register(year int, day int, solver Solver) error {
 }
 
 func (r *registry) GetSolver(year int, day int) (Solver, bool) {
-	if r.solvers == nil {
-		return nil, false
-	}
-
-	key := Key{year, day}
-	solver, ok := r.solvers[key]
+	solver, ok := r.solvers[key{year, day}]
 	return solver, ok
 }

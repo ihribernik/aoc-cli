@@ -24,17 +24,17 @@ type InputError struct {
 }
 
 func (e *InputError) Error() string {
-	location := fmt.Sprintf("invalid input for %d day %02d", e.Year, e.Day)
+	message := fmt.Sprintf("invalid input for %d day %02d", e.Year, e.Day)
 	if e.Line > 0 {
-		location += fmt.Sprintf(" line %d", e.Line)
+		message += fmt.Sprintf(" line %d", e.Line)
 	}
 	if e.Input != "" {
-		location += fmt.Sprintf(" %q", e.Input)
+		message += fmt.Sprintf(" %q", e.Input)
 	}
 	if e.Err != nil {
-		location += ": " + e.Err.Error()
+		message += ": " + e.Err.Error()
 	}
-	return location
+	return message
 }
 
 func (e *InputError) Is(target error) bool { return target == ErrInvalidInput }

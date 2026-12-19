@@ -26,39 +26,48 @@ func mapStartupError(err error) error {
 	return newCLIError("cannot initialize application", err)
 }
 
-func mapRunError(year int, day int, err error) error {
-	var solverErr *runusecase.ErrSolverNotFound
-	if errors.As(err, &solverErr) {
+func mapInputError(inputErr *runusecase.ErrGetInput, err error) error {
+	switch {
+	case errors.Is(inputErr, inputs.ErrEmptyInput):
 		return newCLIError(
-			fmt.Sprintf("no solver registered for year %d day %02d", solverErr.Year, solverErr.Day),
+			fmt.Sprintf("input file is empty for year %d day %02d; download the puzzle input from Advent of Code", inputErr.Year, inputErr.Day),
 			err,
 		)
-	}
+	case errors.Is(inputErr, os.ErrNotExist):
+		return newCLIError(
+			fmt.Sprintf("input file not found for year %d day %02d", inputErr.Year, inputErr.Day),
+			err,
+		)
 
-	var inputErr *runusecase.ErrGetInput
-	if errors.As(err, &inputErr) {
-		if errors.Is(inputErr, inputs.ErrEmptyInput) {
-			return newCLIError(
-				fmt.Sprintf("input file is empty for year %d day %02d; download the puzzle input from Advent of Code", inputErr.Year, inputErr.Day),
-				err,
-			)
-		}
-		if errors.Is(inputErr, os.ErrNotExist) {
-			return newCLIError(
-				fmt.Sprintf("input file not found for year %d day %02d", inputErr.Year, inputErr.Day),
-				err,
-			)
-		}
+	default:
 		return newCLIError(
 			fmt.Sprintf("cannot load input for year %d day %02d", inputErr.Year, inputErr.Day),
 			err,
 		)
 	}
+}
 
-	var solveErr *runusecase.ErrSolvePart
-	if errors.As(err, &solveErr) {
+func mapRunError(year int, day int, err error) error {
+	var (
+		solverErr *runusecase.ErrSolverNotFound
+		inputErr  *runusecase.ErrGetInput
+		solveErr  *runusecase.ErrSolvePart
+	)
+
+	switch {
+	case errors.As(err, &solverErr):
+		return newCLIError(
+			fmt.Sprintf("no solver registered for year %d day %02d", solverErr.Year, solverErr.Day),
+			err,
+		)
+
+	case errors.As(err, &inputErr):
+		return mapInputError(inputErr, err)
+
+	case errors.As(err, &solveErr):
 		return newCLIError(fmt.Sprintf("failed while solving part %d", solveErr.Part), err)
-	}
 
-	return newCLIError(fmt.Sprintf("run failed for year %d day %02d", year, day), err)
+	default:
+		return newCLIError(fmt.Sprintf("run failed for year %d day %02d", year, day), err)
+	}
 }
