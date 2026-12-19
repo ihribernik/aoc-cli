@@ -2,8 +2,7 @@ package matrix
 
 import "fmt"
 
-type Matrix struct {
-}
+type Matrix struct{}
 
 func NewBooleanMatrix(x, y int) map[string]bool {
 	matrix := map[string]bool{}
