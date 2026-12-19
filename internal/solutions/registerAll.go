@@ -13,8 +13,17 @@ func RegisterAll(r registry.Registry) error {
 		return registry.ErrNilRegistry
 	}
 
-	if err := y2015.Register(r); err != nil {
-		return fmt.Errorf("register year 2015: %w", err)
+	registrations := []struct {
+		year     int
+		register func(registry.Registry) error
+	}{
+		{2015, y2015.Register},
+	}
+
+	for _, entry := range registrations {
+		if err := entry.register(r); err != nil {
+			return fmt.Errorf("register year 2015: %w", err)
+		}
 	}
 
 	return nil

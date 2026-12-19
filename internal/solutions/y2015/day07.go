@@ -7,6 +7,8 @@ import (
 	"strconv"
 )
 
+var ErrOperantionNotMatch = errors.New("operation not matched")
+
 type Day07 struct{}
 
 type operationKind int
@@ -26,11 +28,11 @@ type gate struct {
 	y    string
 }
 
-func New(kind operationKind, x,y string) gate{
-	return gate {
+func New(kind operationKind, x, y string) gate {
+	return gate{
 		kind: kind,
-		x: x,
-		y: y,
+		x:    x,
+		y:    y,
 	}
 }
 
@@ -67,7 +69,7 @@ func generateCircuit(input []string) (map[string]gate, error) {
 			m := rshiftRe.FindStringSubmatch(line)
 			wires[m[3]] = gate{kind: operationRShift, x: m[1], y: m[2]}
 		default:
-			return nil, newInputError(7, i+1, line, errors.New("operation not matched"))
+			return nil, newInputError(7, i+1, line, ErrOperantionNotMatch)
 		}
 	}
 	return wires, nil

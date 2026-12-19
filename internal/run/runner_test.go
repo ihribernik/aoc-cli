@@ -145,7 +145,7 @@ func TestNewRunnerRejectsMissingDependencies(t *testing.T) {
 			if r != nil {
 				t.Fatalf("expected nil runner, got %v", r)
 			}
-			if !errors.Is(err, ErrRunnerNotConfigured) {
+			if !errors.Is(err, ErrNotConfigured) {
 				t.Fatalf("expected ErrRunnerNotConfigured, got %v", err)
 			}
 
@@ -156,7 +156,7 @@ func TestNewRunnerRejectsMissingDependencies(t *testing.T) {
 			if configurationErr.Dependency != tt.dependency {
 				t.Fatalf("expected dependency %q, got %q", tt.dependency, configurationErr.Dependency)
 			}
-			if configurationErr.Err != ErrRunnerNotConfigured {
+			if configurationErr.Err != ErrNotConfigured {
 				t.Fatalf("expected sentinel cause, got %v", configurationErr.Err)
 			}
 			if err.Error() != tt.message {
@@ -177,7 +177,7 @@ func TestRunnerExecuteNilSolver(t *testing.T) {
 	)
 
 	_, err := r.Execute(2015, 1)
-	var solverErr *ErrSolverNotFound
+	var solverErr *SolverNotFoundError
 	if !errors.As(err, &solverErr) {
 		t.Fatalf("expected ErrSolverNotFound, got %v", err)
 	}
@@ -193,7 +193,7 @@ func TestRunnerExecuteSolverNotFound(t *testing.T) {
 	)
 
 	_, err := r.Execute(2015, 2)
-	var solverErr *ErrSolverNotFound
+	var solverErr *SolverNotFoundError
 	if !errors.As(err, &solverErr) {
 		t.Fatalf("expected ErrSolverNotFound, got %v", err)
 	}
@@ -212,7 +212,7 @@ func TestRunnerExecuteGetInputError(t *testing.T) {
 	)
 
 	_, err := r.Execute(2015, 1)
-	var inputErr *ErrGetInput
+	var inputErr *GetInputError
 	if !errors.As(err, &inputErr) {
 		t.Fatalf("expected ErrGetInput, got %v", err)
 	}
@@ -234,7 +234,7 @@ func TestRunnerExecuteSolvePart1Error(t *testing.T) {
 	)
 
 	_, err := r.Execute(2015, 1)
-	var solveErr *ErrSolvePart
+	var solveErr *SolvePartError
 	if !errors.As(err, &solveErr) {
 		t.Fatalf("expected ErrSolvePart, got %v", err)
 	}
@@ -256,7 +256,7 @@ func TestRunnerExecuteSolvePart2Error(t *testing.T) {
 	)
 
 	_, err := r.Execute(2015, 1)
-	var solveErr *ErrSolvePart
+	var solveErr *SolvePartError
 	if !errors.As(err, &solveErr) {
 		t.Fatalf("expected ErrSolvePart, got %v", err)
 	}

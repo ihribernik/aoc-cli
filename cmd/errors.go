@@ -26,7 +26,7 @@ func mapStartupError(err error) error {
 	return newCLIError("cannot initialize application", err)
 }
 
-func mapInputError(inputErr *runusecase.ErrGetInput, err error) error {
+func mapInputError(inputErr *runusecase.GetInputError, err error) error {
 	switch {
 	case errors.Is(inputErr, inputs.ErrEmptyInput):
 		return newCLIError(
@@ -49,9 +49,9 @@ func mapInputError(inputErr *runusecase.ErrGetInput, err error) error {
 
 func mapRunError(year int, day int, err error) error {
 	var (
-		solverErr *runusecase.ErrSolverNotFound
-		inputErr  *runusecase.ErrGetInput
-		solveErr  *runusecase.ErrSolvePart
+		solverErr *runusecase.SolverNotFoundError
+		inputErr  *runusecase.GetInputError
+		solveErr  *runusecase.SolvePartError
 	)
 
 	switch {

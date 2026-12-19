@@ -13,7 +13,7 @@ func (d Day02) SolvePart1(input []string) (int, error) {
 	result := 0
 
 	for i, val := range input {
-		l, w, h, err := d.parseLine(val)
+		l, w, h, err := parseDimensions(val)
 		if err != nil {
 			return 0, newInputError(2, i+1, val, err)
 		}
@@ -31,7 +31,7 @@ func (d Day02) SolvePart2(input []string) (int, error) {
 	result := 0
 
 	for i, val := range input {
-		l, w, h, err := d.parseLine(val)
+		l, w, h, err := parseDimensions(val)
 		if err != nil {
 			return 0, newInputError(2, i+1, val, err)
 		}
@@ -48,24 +48,24 @@ func (d Day02) SolvePart2(input []string) (int, error) {
 	return result, nil
 }
 
-func (d Day02) parseLine(input string) (int, int, int, error) {
-	inputVars := strings.Split(input, "x")
-	if len(inputVars) != 3 {
+func parseDimensions(input string) (length, width, height int, err error) {
+	parts := strings.Split(input, "x")
+	if len(parts) != 3 {
 		return 0, 0, 0, fmt.Errorf("invalid box format %q: expected LxWxH", input)
 	}
 
-	l, err := strconv.Atoi(inputVars[0])
+	length, err = strconv.Atoi(parts[0])
 	if err != nil {
-		return 0, 0, 0, fmt.Errorf("invalid length %q: %w", inputVars[0], err)
+		return 0, 0, 0, fmt.Errorf("invalid length %q: %w", parts[0], err)
 	}
-	w, err := strconv.Atoi(inputVars[1])
+	width, err = strconv.Atoi(parts[1])
 	if err != nil {
-		return 0, 0, 0, fmt.Errorf("invalid width %q: %w", inputVars[1], err)
+		return 0, 0, 0, fmt.Errorf("invalid width %q: %w", parts[1], err)
 	}
-	h, err := strconv.Atoi(inputVars[2])
+	height, err = strconv.Atoi(parts[2])
 	if err != nil {
-		return 0, 0, 0, fmt.Errorf("invalid height %q: %w", inputVars[2], err)
+		return 0, 0, 0, fmt.Errorf("invalid height %q: %w", parts[2], err)
 	}
 
-	return l, w, h, nil
+	return length, width, height, nil
 }

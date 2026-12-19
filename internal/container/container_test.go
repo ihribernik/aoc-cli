@@ -31,9 +31,9 @@ func TestNewReturnsRegistrationError(t *testing.T) {
 }
 
 func TestNewReturnsRunnerInitializationError(t *testing.T) {
-	cause := run.ConfigurationError{
+	cause := &run.ConfigurationError{
 		Dependency: "input loader",
-		Err:        run.ErrRunnerNotConfigured,
+		Err:        run.ErrNotConfigured,
 	}
 	c, err := newContainer(
 		func(registry.Registry) error { return nil },
@@ -46,14 +46,14 @@ func TestNewReturnsRunnerInitializationError(t *testing.T) {
 	if !errors.Is(err, cause) {
 		t.Fatalf("expected construction error to wrap %v, got %v", cause, err)
 	}
-	var configurationErr run.ConfigurationError
+	var configurationErr *run.ConfigurationError
 	if !errors.As(err, &configurationErr) {
 		t.Fatalf("expected ConfigurationError, got %T", err)
 	}
 	if configurationErr.Dependency != "input loader" {
 		t.Fatalf("unexpected dependency: %q", configurationErr.Dependency)
 	}
-	if !errors.Is(err, run.ErrRunnerNotConfigured) {
+	if !errors.Is(err, run.ErrNotConfigured) {
 		t.Fatalf("expected ErrRunnerNotConfigured, got %v", err)
 	}
 	const wantMessage = "initialize runner input loader: runner dependencies are not configured"

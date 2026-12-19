@@ -11,7 +11,7 @@ import (
 
 type Day09 struct{}
 
-func parseDay09Graph(input []string) (graphs.Graph, error) {
+func parseGraph(input []string) (graphs.Graph, error) {
 	graph := graphs.New(len(input))
 
 	for i, line := range input {
@@ -35,7 +35,7 @@ func parseDay09Graph(input []string) (graphs.Graph, error) {
 }
 
 func (d Day09) SolvePart1(input []string) (int, error) {
-	graph, err := parseDay09Graph(input)
+	graph, err := parseGraph(input)
 	if err != nil {
 		return 0, err
 	}
@@ -44,7 +44,7 @@ func (d Day09) SolvePart1(input []string) (int, error) {
 }
 
 func (d Day09) SolvePart2(input []string) (int, error) {
-	graph, err := parseDay09Graph(input)
+	graph, err := parseGraph(input)
 	if err != nil {
 		return 0, err
 	}

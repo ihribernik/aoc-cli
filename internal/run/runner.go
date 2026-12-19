@@ -19,10 +19,10 @@ type runner struct {
 // NewRunner constructs a runner with its required dependencies.
 func NewRunner(solvers SolverResolver, loadInput LoadInputFunc) (Runner, error) {
 	if solvers == nil {
-		return nil, ConfigurationError{Dependency: "solver resolver", Err: ErrRunnerNotConfigured}
+		return nil, &ConfigurationError{Dependency: "solver resolver", Err: ErrNotConfigured}
 	}
 	if loadInput == nil {
-		return nil, ConfigurationError{Dependency: "input loader", Err: ErrRunnerNotConfigured}
+		return nil, &ConfigurationError{Dependency: "input loader", Err: ErrNotConfigured}
 	}
 
 	return &runner{
@@ -34,22 +34,22 @@ func NewRunner(solvers SolverResolver, loadInput LoadInputFunc) (Runner, error) 
 func (r *runner) Execute(year int, day int) (Result, error) {
 	solver, ok := r.solvers.GetSolver(year, day)
 	if !ok || solver == nil {
-		return Result{}, &ErrSolverNotFound{Year: year, Day: day}
+		return Result{}, &SolverNotFoundError{Year: year, Day: day}
 	}
 
 	input, err := r.loadInput(year, day)
 	if err != nil {
-		return Result{}, &ErrGetInput{Year: year, Day: day, Err: err}
+		return Result{}, &GetInputError{Year: year, Day: day, Err: err}
 	}
 
 	part1, err := solver.SolvePart1(slices.Clone(input))
 	if err != nil {
-		return Result{}, &ErrSolvePart{Part: 1, Err: err}
+		return Result{}, &SolvePartError{Part: 1, Err: err}
 	}
 
 	part2, err := solver.SolvePart2(slices.Clone(input))
 	if err != nil {
-		return Result{}, &ErrSolvePart{Part: 2, Err: err}
+		return Result{}, &SolvePartError{Part: 2, Err: err}
 	}
 
 	return Result{

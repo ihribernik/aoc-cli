@@ -38,7 +38,7 @@ func newRunCmd(runner runusecase.Runner) *cobra.Command {
 			if runner == nil {
 				return newCLIError(
 					"application runner is not configured",
-					runusecase.ErrRunnerNotConfigured,
+					runusecase.ErrNotConfigured,
 				)
 			}
 
