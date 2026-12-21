@@ -2,9 +2,9 @@ package y2015
 
 import (
 	"slices"
+	"strings"
 
 	"github.com/ihribernik/aoc-cli/internal/directions"
-	"github.com/ihribernik/aoc-cli/internal/inputs"
 )
 
 type Day03 struct{}
@@ -15,9 +15,8 @@ func (d Day03) SolvePart1(input []string) (int, error) {
 	visited := map[directions.Direction]struct{}{
 		position: {},
 	}
-	characters := inputs.ParseBy(input[0], "")
 
-	for _, direction := range characters {
+	for direction := range strings.SplitSeq(input[0], "") {
 		currentDirection := directions.DIRECTIONS[direction]
 		position = currentDirection.NewPositionWith(position)
 		visited[position] = struct{}{}
@@ -37,7 +36,7 @@ func (d Day03) SolvePart2(input []string) (int, error) {
 		position: {},
 	}
 
-	inputDirections := inputs.ParseBy(input[0], "")
+	inputDirections := strings.Split(input[0], "")
 
 	for chunk := range slices.Chunk(inputDirections, 2) {
 		for i, direction := range chunk {

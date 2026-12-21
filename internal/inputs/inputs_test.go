@@ -16,7 +16,7 @@ func TestGetInput(t *testing.T) {
 		tempDir := t.TempDir()
 		chdirForTest(t, tempDir)
 
-		got, err := inputs.GetInput(2099, 1)
+		got, err := inputs.Read(2099, 1)
 		if err == nil {
 			t.Fatalf("expected error, got nil")
 		}
@@ -30,7 +30,7 @@ func TestGetInput(t *testing.T) {
 		chdirForTest(t, tempDir)
 		mustWriteInput(t, tempDir, 2026, 1, "line1\r\nline2\r\n")
 
-		got, err := inputs.GetInput(2026, 1)
+		got, err := inputs.Read(2026, 1)
 		if err != nil {
 			t.Fatalf("unexpected error: %v", err)
 		}
@@ -46,7 +46,7 @@ func TestGetInput(t *testing.T) {
 		chdirForTest(t, tempDir)
 		mustWriteInput(t, tempDir, 2026, 2, "a\n\nb\n")
 
-		got, err := inputs.GetInput(2026, 2)
+		got, err := inputs.Read(2026, 2)
 		if err != nil {
 			t.Fatalf("unexpected error: %v", err)
 		}
@@ -62,7 +62,7 @@ func TestGetInput(t *testing.T) {
 		chdirForTest(t, tempDir)
 		mustWriteInput(t, tempDir, 2026, 3, "")
 
-		got, err := inputs.GetInput(2026, 3)
+		got, err := inputs.Read(2026, 3)
 		if !errors.Is(err, inputs.ErrEmptyInput) {
 			t.Fatalf("expected ErrEmptyInput, got %v", err)
 		}
@@ -76,7 +76,7 @@ func TestGetInput(t *testing.T) {
 		chdirForTest(t, tempDir)
 		mustWriteInput(t, tempDir, 2026, 4, "x\ny\n\n")
 
-		got, err := inputs.GetInput(2026, 4)
+		got, err := inputs.Read(2026, 4)
 		if err != nil {
 			t.Fatalf("unexpected error: %v", err)
 		}
@@ -92,7 +92,7 @@ func TestGetInput(t *testing.T) {
 		chdirForTest(t, tempDir)
 		mustWriteInput(t, tempDir, 2026, 5, "a\rb\r")
 
-		got, err := inputs.GetInput(2026, 5)
+		got, err := inputs.Read(2026, 5)
 		if err != nil {
 			t.Fatalf("unexpected error: %v", err)
 		}

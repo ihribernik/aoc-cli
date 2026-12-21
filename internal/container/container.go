@@ -21,7 +21,7 @@ func newContainer(registerAll func(registry.Registry) error, newRunner func(run.
 		return nil, err
 	}
 
-	runner, err := newRunner(reg, inputs.GetInput)
+	runner, err := newRunner(reg, inputs.Read)
 	if err != nil {
 		return nil, err
 	}

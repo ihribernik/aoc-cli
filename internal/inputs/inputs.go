@@ -4,20 +4,27 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"strconv"
 	"strings"
 )
 
-func GetInput(year int, day int) ([]string, error) {
-	path := filepath.Join("input", fmt.Sprintf("%d", year), fmt.Sprintf("day%02d.txt", day))
+func Read(year, day int) ([]string, error) {
+	path := filepath.Join(
+		"input",
+		strconv.Itoa(year),
+		fmt.Sprintf("day%02d.txt", day),
+	)
+
 	data, err := os.ReadFile(path)
 	if err != nil {
-		return []string{}, err
+		return nil, err
 	}
 
 	content := strings.NewReplacer("\r\n", "\n", "\r", "\n").Replace(string(data))
 	content = strings.TrimRight(content, "\n")
+
 	if content == "" {
-		return []string{}, ErrEmptyInput
+		return nil, ErrEmptyInput
 	}
 
 	return strings.Split(content, "\n"), nil
