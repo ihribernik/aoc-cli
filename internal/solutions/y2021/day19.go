@@ -1,0 +1,17 @@
+package y2021
+
+import (
+	"fmt"
+
+	"github.com/ihribernik/aoc-cli/internal/puzzle"
+)
+
+type Day19 struct{}
+
+func (d Day19) SolvePart1(input []string) (int, error) {
+	return 0, fmt.Errorf("2021 day 19 part 1: %w", puzzle.ErrNotImplemented)
+}
+
+func (d Day19) SolvePart2(input []string) (int, error) {
+	return 0, fmt.Errorf("2021 day 19 part 2: %w", puzzle.ErrNotImplemented)
+}

@@ -1,0 +1,2 @@
+// Package y2019 contains all the puzzles solutions
+package y2019

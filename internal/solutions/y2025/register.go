@@ -1,0 +1,49 @@
+package y2025
+
+import (
+	"fmt"
+
+	"github.com/ihribernik/aoc-cli/internal/registry"
+)
+
+type entry struct {
+	day    int
+	solver registry.Solver
+}
+
+func Register(r registry.Registry) error {
+	entries := []entry{
+		{1, Day01{}},
+		{2, Day02{}},
+		{3, Day03{}},
+		{4, Day04{}},
+		{5, Day05{}},
+		{6, Day06{}},
+		{7, Day07{}},
+		{8, Day08{}},
+		{9, Day09{}},
+		{10, Day10{}},
+		{11, Day11{}},
+		{12, Day12{}},
+		{13, Day13{}},
+		{14, Day14{}},
+		{15, Day15{}},
+		{16, Day16{}},
+		{17, Day17{}},
+		{18, Day18{}},
+		{19, Day19{}},
+		{20, Day20{}},
+		{21, Day21{}},
+		{22, Day22{}},
+		{23, Day23{}},
+		{24, Day24{}},
+		{25, Day25{}},
+	}
+
+	for _, e := range entries {
+		if err := r.Register(2025, e.day, e.solver); err != nil {
+			return fmt.Errorf("2025 day %02d: %w", e.day, err)
+		}
+	}
+	return nil
+}
