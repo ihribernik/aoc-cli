@@ -5,33 +5,13 @@ import (
 	"regexp"
 	"strconv"
 	"strings"
+
+	"github.com/ihribernik/aoc-cli/internal/matrix"
 )
 
 type Day06 struct{}
 
 var day06InstructionPattern = regexp.MustCompile(`^(turn on|turn off|toggle) (\d+,\d+) through (\d+,\d+)$`)
-
-func (d Day06) getMatrix() map[string]bool {
-	matrix := map[string]bool{}
-	for dx := range 1000 {
-		for dy := range 1000 {
-			key := fmt.Sprintf("%d,%d", dx, dy)
-			matrix[key] = false
-		}
-	}
-	return matrix
-}
-
-func (d Day06) getMatrixNumeric() map[string]int {
-	matrix := map[string]int{}
-	for dx := range 1000 {
-		for dy := range 1000 {
-			key := fmt.Sprintf("%d,%d", dx, dy)
-			matrix[key] = 0
-		}
-	}
-	return matrix
-}
 
 func parseCoordPair(raw string) (int, int, error) {
 	parts := strings.Split(raw, ",")
@@ -78,7 +58,7 @@ func parseInstruction(line string) (action string, fromDx int, fromDy int, toDx 
 // SolvePart1 implements solutions.Solver.
 func (d Day06) SolvePart1(input []string) (int, error) {
 	result := 0
-	matrix := d.getMatrix()
+	grid := matrix.NewBooleanMatrix(1000, 1000)
 
 	for i, v := range input {
 		action, fromDx, fromDy, toDx, toDy, err := parseInstruction(v)
@@ -89,7 +69,7 @@ func (d Day06) SolvePart1(input []string) (int, error) {
 		for x := fromDx; x <= toDx; x++ {
 			for y := fromDy; y <= toDy; y++ {
 				key := fmt.Sprintf("%v,%v", x, y)
-				prevAction := matrix[key]
+				prevAction := grid[key]
 				nextAction := false
 				switch action {
 				case "toggle":
@@ -101,12 +81,12 @@ func (d Day06) SolvePart1(input []string) (int, error) {
 				default:
 					return 0, fmt.Errorf("invalid action %q", action)
 				}
-				matrix[key] = nextAction
+				grid[key] = nextAction
 			}
 		}
 	}
 
-	for _, status := range matrix {
+	for _, status := range grid {
 		if status {
 			result++
 		}
@@ -117,7 +97,7 @@ func (d Day06) SolvePart1(input []string) (int, error) {
 // SolvePart2 implements solutions.Solver.
 func (d Day06) SolvePart2(input []string) (int, error) {
 	result := 0
-	matrix := d.getMatrixNumeric()
+	grid := matrix.NewNumericMatrix(1000, 1000)
 
 	for i, v := range input {
 		action, fromDx, fromDy, toDx, toDy, err := parseInstruction(v)
@@ -128,7 +108,7 @@ func (d Day06) SolvePart2(input []string) (int, error) {
 		for x := fromDx; x <= toDx; x++ {
 			for y := fromDy; y <= toDy; y++ {
 				key := fmt.Sprintf("%v,%v", x, y)
-				prevBright := matrix[key]
+				prevBright := grid[key]
 				nextBright := 0
 				switch action {
 				case "toggle":
@@ -142,12 +122,12 @@ func (d Day06) SolvePart2(input []string) (int, error) {
 				default:
 					return 0, fmt.Errorf("invalid action %q", action)
 				}
-				matrix[key] = nextBright
+				grid[key] = nextBright
 			}
 		}
 	}
 
-	for _, brightness := range matrix {
+	for _, brightness := range grid {
 		result += brightness
 	}
 
