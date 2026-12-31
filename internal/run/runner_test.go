@@ -149,7 +149,7 @@ func TestNewRunnerRejectsMissingDependencies(t *testing.T) {
 				t.Fatalf("expected ErrRunnerNotConfigured, got %v", err)
 			}
 
-			var configurationErr ConfigurationError
+			var configurationErr *ConfigurationError
 			if !errors.As(err, &configurationErr) {
 				t.Fatalf("expected ConfigurationError, got %T", err)
 			}
